@@ -1,2 +1,3 @@
 // Clicking the toolbar icon opens the settings page.
-chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
+const api = globalThis.browser ?? globalThis.chrome;
+api.action.onClicked.addListener(() => api.runtime.openOptionsPage());

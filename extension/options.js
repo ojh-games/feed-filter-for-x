@@ -65,7 +65,7 @@ function flash(msg) {
 
 function persist(patch) {
   Object.assign(state, patch);
-  chrome.storage.local.set(patch, () => flash(chrome.runtime.lastError ? "Couldn’t save: " + chrome.runtime.lastError.message : "Saved"));
+  FH.api.storage.local.set(patch).then(() => flash("Saved"), (e) => flash("Couldn’t save: " + (e?.message || e)));
 }
 const saveRules = () => persist({ rules: state.rules });
 let saveTimer;

@@ -281,7 +281,7 @@
     else document.addEventListener("DOMContentLoaded", start, { once: true });
   });
 
-  chrome.storage.onChanged.addListener((changes, area) => {
+  FH.api.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
     for (const [k, { newValue }] of Object.entries(changes)) settings[k] = newValue ?? FH.DEFAULTS[k];
     compile();

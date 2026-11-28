@@ -24,9 +24,11 @@ Every hidden post says which rule hid it, with a **Show** button, so nothing dis
 
 ## Install
 
-Works in Chrome, Edge, Brave and other Chromium browsers (version 111 or later).
+### Chrome, Edge, Brave and other Chromium browsers
 
-1. Download `feed-filter-for-x-<version>.zip` from the [latest release](../../releases/latest).
+Version 111 or later.
+
+1. Download `feed-filter-for-x-<version>-chrome.zip` from the [latest release](../../releases/latest).
 2. Unzip it somewhere permanent, for example `Documents/feed-filter-for-x`. Don't delete the folder afterwards; the browser loads the extension from it.
 3. Open `chrome://extensions` (Edge: `edge://extensions`).
 4. Turn on **Developer mode** (top right).
@@ -35,13 +37,21 @@ Works in Chrome, Edge, Brave and other Chromium browsers (version 111 or later).
 
 > Your browser may show a notice about extensions running in developer mode. That's normal for extensions installed from outside a store.
 
-## Update
+**Updating:** download the new `-chrome.zip`, replace the contents of your extension folder with the new files, then click the reload ↻ button on Feed Filter for X in `chrome://extensions`. Your rules are kept.
 
-1. Download the new release zip.
-2. Replace the contents of your extension folder with the new files.
-3. Open `chrome://extensions` and click the reload ↻ button on Feed Filter for X.
+### Firefox
 
-Your rules are kept between updates. You can also back them up any time with **Export settings** on the settings page.
+Version 140 or later. Firefox only installs add-ons permanently once Mozilla has signed them. Until a signed version is published, you can try it temporarily:
+
+1. Download `feed-filter-for-x-<version>-firefox.zip` from the [latest release](../../releases/latest).
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on…** and choose the zip.
+
+Firefox removes temporary add-ons when it restarts.
+
+### Backups
+
+Export your rules any time with **Export settings** on the settings page, and import them into another browser.
 
 ## Privacy
 
@@ -51,16 +61,18 @@ All data is local to your browser and never sent anywhere. No accounts, no analy
 
 - `content.js` watches the page and applies your rules to posts and trends as they load.
 - `inject.js` reads the data X's own web app has already downloaded (bios, locations, sensitive-media labels, link destinations) so rules can match fields that aren't visible on the page. It doesn't change, block or send any request.
-- `options.html` / `options.js` is the settings page. Rules are stored in `chrome.storage.local`.
+- `options.html` / `options.js` is the settings page. Rules are stored in the browser's local extension storage.
 
-There's no build step: the `extension/` folder is the extension. To work on it, load that folder unpacked and click reload after each change.
+The `extension/` folder is the extension, shared by both browsers; its `manifest.json` is the Chrome version. `node scripts/build.mjs` writes `dist/chrome/` and `dist/firefox/` (with a Firefox manifest) plus a zip of each. No dependencies.
+
+To work on it in Chrome, load `extension/` unpacked and click reload after each change. In Firefox, run the build and load `dist/firefox/manifest.json` from `about:debugging`.
 
 ## Releasing
 
 1. Bump `"version"` in `extension/manifest.json` and push.
 2. Go to **Actions → Release → Run workflow**.
 
-GitHub Actions builds the zip, tags the commit (for example `v1.0.1`) and publishes the release. Pushing a matching `v*` tag does the same.
+GitHub Actions builds the Chrome and Firefox zips, tags the commit (for example `v1.0.1`) and publishes the release. Pushing a matching `v*` tag does the same.
 
 ## Credits
 

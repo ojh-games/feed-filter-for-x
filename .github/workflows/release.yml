@@ -37,16 +37,18 @@ jobs:
             exit 1
           fi
 
-      - name: Build zip
-        run: |
-          cd extension
-          zip -r -X "../feed-filter-for-x-${{ steps.v.outputs.version }}.zip" . -x ".*"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build Chrome and Firefox packages
+        run: node scripts/build.mjs
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ steps.v.outputs.tag }}" "feed-filter-for-x-${{ steps.v.outputs.version }}.zip" \
+          gh release create "${{ steps.v.outputs.tag }}" dist/*.zip \
             --target "$GITHUB_SHA" \
             --title "Feed Filter for X ${{ steps.v.outputs.tag }}" \
             --generate-notes

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Feed Filter for X",
   "short_name": "Feed Filter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuch1ujq8TAke7tmMmfsUysxYwnC8cOct0/JFPKvt9qGcbNBCpQ18jo4KLEOg44IQg1Gmk2HlwPw8SwPWp0v3zddK+BGHz2azkEOm/dp3XaAtqVQ4A5XLZqrksMuqPdE6opPvbCoYE+49fEWXMQ7XTfRVAeJsKyNfwVy9naDKKLIskWLGYO0SiibU3seeB6wpuFUEUS6im+8+fnkkeRf9olC/EFAX9TA2mWIWIScLF+fFClye26POMzV6eAgnwm+W5vzvzf2/ZKrifEqwSZiE+Ed77IXDFsx2NL7bkZQL1QQn2NGUxF98/Yqds2anoln52FRNKsWAcUCZ903qsAJx8wIDAQAB",
   "description": "Filter what you see on X: hide posts by flags, words or links in names, bios and posts, blur sensitive media and hide trends.",
   "minimum_chrome_version": "111",

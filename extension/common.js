@@ -1,5 +1,7 @@
 // Shared by content.js and options.js: settings shape, defaults, migration and small helpers.
 var FH = (() => {
+  // Firefox exposes promise-based `browser`; Chrome uses `chrome` (also promise-based in MV3).
+  const api = globalThis.browser ?? globalThis.chrome;
   // Every flag emoji. Longest sequences first so e.g. 🏳️‍🌈 isn't read as 🏳️ alone.
   const FLAG_RE = new RegExp([
     "\\u{1F3F4}[\\u{E0061}-\\u{E007A}]+\\u{E007F}",        // subdivisions: England, Scotland, Wales
@@ -114,14 +116,14 @@ var FH = (() => {
 
   // Settings live in chrome.storage.local (no 8 KB-per-item limit like sync).
   async function load() {
-    const local = await chrome.storage.local.get(null);
+    const local = await api.storage.local.get(null);
     if (local.version === 2) return { ...DEFAULTS, ...local };
     let old = {};
-    try { old = await chrome.storage.sync.get(null); } catch {}
+    try { old = await api.storage.sync.get(null); } catch {}
     const s = migrate(old);
-    await chrome.storage.local.set(s);
+    await api.storage.local.set(s);
     return s;
   }
 
-  return { emojiFromSrc, textWithEmoji, FLAG_RE, flagsIn, normFlag, isCountryFlag, isFlag, DEFAULTS, KINDS, FIELDS, OPS, LABELS, ACTIONS, PRESETS, newRule, normDomain, migrate, load, uid };
+  return { api, emojiFromSrc, textWithEmoji, FLAG_RE, flagsIn, normFlag, isCountryFlag, isFlag, DEFAULTS, KINDS, FIELDS, OPS, LABELS, ACTIONS, PRESETS, newRule, normDomain, migrate, load, uid };
 })();
