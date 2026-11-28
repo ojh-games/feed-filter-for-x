@@ -5,6 +5,8 @@
 <p align="center">Giving you the control over what you see on X.<br>
 Free, open source, and everything stays in your browser.</p>
 
+<p align="center"><a href="https://addons.mozilla.org/firefox/addon/feed-filter-for-x/"><b>Get it for Firefox</b></a> · <a href="#chrome-edge-brave-and-other-chromium-browsers"><b>Install on Chrome, Edge &amp; Brave</b></a></p>
+
 <p align="center"><img src="docs/screenshot-1-overview.png" width="760" alt="Feed Filter for X settings page"></p>
 
 ## What it does
@@ -41,13 +43,7 @@ Version 111 or later.
 
 ### Firefox
 
-Version 140 or later. Firefox only installs add-ons permanently once Mozilla has signed them. Until a signed version is published, you can try it temporarily:
-
-1. Download `feed-filter-for-x-<version>-firefox.zip` from the [latest release](../../releases/latest).
-2. Open `about:debugging#/runtime/this-firefox`.
-3. Click **Load Temporary Add-on…** and choose the zip.
-
-Firefox removes temporary add-ons when it restarts.
+**[Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/feed-filter-for-x/)** — one click, and Firefox keeps it up to date automatically. Needs Firefox 140 or later.
 
 ### Backups
 
