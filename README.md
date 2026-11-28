@@ -57,13 +57,10 @@ There's no build step: the `extension/` folder is the extension. To work on it, 
 
 ## Releasing
 
-Push a version tag and GitHub Actions builds the zip and publishes a release:
+1. Bump `"version"` in `extension/manifest.json` and push.
+2. Go to **Actions → Release → Run workflow**.
 
-```sh
-# bump "version" in extension/manifest.json first
-git tag v1.0.0
-git push origin v1.0.0
-```
+GitHub Actions builds the zip, tags the commit (for example `v1.0.1`) and publishes the release. Pushing a matching `v*` tag does the same.
 
 ## Credits
 
