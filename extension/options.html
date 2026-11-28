@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Feed Filter for X — Settings</title>
+  <style>
+    /* Bundled flag font: Windows has no flag emoji and shows letters ("FR") instead. Applies only to flag characters. */
+    @font-face {
+      font-family: "Twemoji Country Flags";
+      unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
+      src: url("fonts/TwemojiCountryFlags.woff2") format("woff2");
+      font-display: swap;
+    }
+    :root { color-scheme: light dark; --line: rgba(128,128,128,.3); --accent: #1d9bf0; --soft: rgba(128,128,128,.08); }
+    .cf { font-family: "Twemoji Country Flags", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+    .emo { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+    .group { grid-column: 1 / -1; font-size: 12px; font-weight: 600; opacity: .65; margin: 6px 2px 0; }
+    .group:first-child { margin-top: 0; }
+    body { font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"; max-width: 860px; margin: 32px auto; padding: 0 20px; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    .sub { opacity: .7; margin: 0 0 24px; }
+    section.box { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+    h2 { font-size: 15px; margin: 0 0 10px; }
+    label { display: inline-flex; align-items: center; gap: 8px; margin: 4px 14px 4px 0; cursor: pointer; }
+    .stack label { display: flex; }
+    .hint { opacity: .65; font-size: 12.5px; margin: 6px 0 0; }
+    input[type=text], select, button { font-family: inherit; }
+    input[type=text], select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: transparent; color: inherit; }
+    input[type=text] { flex: 1; min-width: 180px; }
+    button { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font: inherit; color: inherit; cursor: pointer; }
+    button:hover { background: var(--soft); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.icon { padding: 4px 9px; }
+    button.danger:hover { border-color: #f4212e; color: #f4212e; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    .rule { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+    .rule.off { opacity: .55; }
+    .rule-head { display: flex; align-items: center; gap: 8px; }
+    .rule-head .title { flex: 1; font-weight: 600; border-color: transparent; }
+    .rule-head .title:hover, .rule-head .title:focus { border-color: var(--line); }
+    .badge { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); white-space: nowrap; }
+    .field { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .field > .k { width: 74px; opacity: .7; font-size: 13px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; }
+    .chip .x { border: 0; padding: 0 6px; font-size: 15px; line-height: 1; }
+    .empty { opacity: .55; font-size: 13px; }
+    .picker { margin-top: 10px; padding: 10px; border-radius: 8px; background: var(--soft); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-top: 8px; max-height: 340px; overflow: auto; }
+    .flag { display: flex; align-items: center; gap: 8px; text-align: left; border-radius: 8px; padding: 5px 8px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .flag .e { font-size: 19px; }
+    .flag.on { border-color: var(--accent); background: rgba(29,155,240,.15); }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+    #status { font-size: 12.5px; opacity: .7; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <h1 style="display:flex;align-items:center;gap:10px"><img src="icons/icon48.png" width="32" height="32" alt="">Feed Filter for X</h1>
+  <p class="sub">Giving you the control over what you see on X. <span id="status"></span></p>
+
+  <section class="box">
+    <h2>General</h2>
+    <div class="stack">
+      <label><input type="checkbox" id="enabled"> Filtering enabled</label>
+      <label><input type="checkbox" id="openFollowing"> Open Home on the Following tab</label>
+      <label><input type="checkbox" id="hideTrendsPanel"> Hide the “What’s happening” panel in the sidebar</label>
+      <label><input type="checkbox" id="hideTodaysNews"> Hide the “Today’s News” panel in the sidebar</label>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>Rules</h2>
+    <p class="hint" style="margin:0 0 12px">Checked from top to bottom; the first rule that matches decides what happens to a post.</p>
+    <div id="rules"></div>
+    <div class="row" style="margin-top:4px">
+      <span style="opacity:.7;font-size:13px">Add rule:</span>
+      <div class="presets">
+        <button data-preset="flags">Flags in name/bio</button>
+        <button data-preset="words">Words in posts</button>
+        <button data-preset="regex">Regex</button>
+        <button data-preset="domain">Block sites</button>
+        <button data-preset="label">Sensitive content</button>
+        <button data-preset="trend">Trend keywords</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>Backup</h2>
+    <div class="row" style="margin-top:0">
+      <button id="export">Export settings</button>
+      <button id="import">Import settings…</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <p class="hint">Settings are stored only in this browser. Export to back them up or share a filter list.</p>
+  </section>
+
+  <p class="hint" style="text-align:center;margin:20px 0">All data is local to your browser and never sent anywhere.<br>Feed Filter for X is an independent project and is not affiliated with or endorsed by X Corp.<br>Flag images: <a href="https://github.com/talkjs/country-flag-emoji-polyfill">Twemoji Country Flags</a> (MIT), artwork from <a href="https://github.com/twitter/twemoji">Twemoji</a> (CC-BY 4.0).</p>
+
+  <script src="common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

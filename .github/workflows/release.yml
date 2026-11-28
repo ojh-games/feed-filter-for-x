@@ -1,0 +1,36 @@
+name: Release
+
+# Push a tag like v1.0.0 to build the extension zip and publish a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag matches manifest version
+        run: |
+          MANIFEST_VERSION=$(jq -r .version extension/manifest.json)
+          if [ "v$MANIFEST_VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match manifest version $MANIFEST_VERSION" >&2
+            exit 1
+          fi
+
+      - name: Build zip
+        run: |
+          cd extension
+          zip -r -X "../feed-filter-for-x-${GITHUB_REF_NAME#v}.zip" . -x ".*"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "feed-filter-for-x-${GITHUB_REF_NAME#v}.zip" \
+            --title "Feed Filter for X ${GITHUB_REF_NAME}" \
+            --generate-notes
